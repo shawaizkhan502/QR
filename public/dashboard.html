@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reception Dashboard - QR Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/css/app.css" />
+</head>
+<body>
+  <div class="container dash">
+    <div class="dash-head">
+      <div>
+        <p class="badge" id="restBadge">Reception Dashboard</p>
+        <h1 id="dashTitle">Orders</h1>
+        <p id="dashSub">Live table orders from QR menu. New orders appear automatically.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-ghost" id="adminLink" href="#">Admin / QR Setup</a>
+        <a class="btn btn-ghost" id="menuLink" href="#" target="_blank">Open menu (Table 1)</a>
+        <button class="btn btn-primary" id="refreshBtn">Refresh</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="label">Active orders</div><div class="value" id="statActive">0</div></div>
+      <div class="stat"><div class="label">Placed now</div><div class="value" id="statPlaced">0</div></div>
+      <div class="stat"><div class="label">Preparing</div><div class="value" id="statPreparing">0</div></div>
+      <div class="stat"><div class="label">Today orders</div><div class="value" id="statTotal">0</div></div>
+    </div>
+
+    <div class="toolbar">
+      <strong>Filter:</strong>
+      <button class="chip active" data-filter="active">Active</button>
+      <button class="chip" data-filter="placed">Placed</button>
+      <button class="chip" data-filter="preparing">Preparing</button>
+      <button class="chip" data-filter="ready">Ready</button>
+      <button class="chip" data-filter="served">Served</button>
+      <button class="chip" data-filter="all">All</button>
+      <span class="muted" id="liveNote" style="margin-left:auto;font-size:.85rem">Connecting...</span>
+    </div>
+
+    <div id="ordersWrap" class="orders"></div>
+    <div id="ordersEmpty" class="empty" style="display:none;">No orders yet. When customers scan a table QR and place an order, it will appear here.</div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/public/js/dashboard.js"></script>
+</body>
+</html>

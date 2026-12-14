@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Menu</title>
+  <meta name="description" content="Scan, browse menu, and place your table order." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/css/app.css" />
+</head>
+<body>
+  <header class="m-hero">
+    <div class="container">
+      <div class="m-top">
+        <div class="brand">
+          <div class="brand-mark" id="brandMark">B</div>
+          <div>
+            <h1 id="restName">Loading menu...</h1>
+            <p id="restMeta">Scan &bull; Order &bull; Pay at counter</p>
+          </div>
+        </div>
+        <div class="table-pill" id="tablePill">
+          <div>
+            <span>Your table</span>
+            <div id="tableLabel">Table -</div>
+          </div>
+        </div>
+      </div>
+      <div class="m-search">
+        <input id="searchInput" type="search" placeholder="Search menu items, e.g. burger, lotus, fries..." aria-label="Search menu" />
+      </div>
+      <div class="chips" id="categoryChips"><button class="chip active" data-cat="all">All</button></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="notice" class="notice" style="margin-top:16px; display:none;"></div>
+
+    <section style="margin-top:18px" id="dealsSection">
+      <div class="section-head">
+        <div>
+          <h2>Deals & combos</h2>
+          <p>Special offers you can view and add right now.</p>
+        </div>
+      </div>
+      <div class="deals-strip" id="dealsGrid">
+        <div class="deal-card skel"><div class="skel-img deal-skel-img"></div><div class="deal-body"><div class="skel-line short"></div><div class="skel-line"></div><div class="skel-line btn"></div></div></div>
+        <div class="deal-card skel"><div class="skel-img deal-skel-img"></div><div class="deal-body"><div class="skel-line short"></div><div class="skel-line"></div><div class="skel-line btn"></div></div></div>
+        <div class="deal-card skel"><div class="skel-img deal-skel-img"></div><div class="deal-body"><div class="skel-line short"></div><div class="skel-line"></div><div class="skel-line btn"></div></div></div>
+      </div>
+    </section>
+
+    <div class="m-layout">
+      <section>
+        <div class="section-head">
+          <div>
+            <h2 id="menuTitle">Menu</h2>
+            <p id="menuSubtitle">Freshly prepared. Tap an item to customize.</p>
+          </div>
+          <div class="muted" id="itemCount"></div>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+          <div class="item-card skel"><div class="skel-img"></div><div class="item-body"><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-line btn"></div></div></div>
+          <div class="item-card skel"><div class="skel-img"></div><div class="item-body"><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-line btn"></div></div></div>
+          <div class="item-card skel"><div class="skel-img"></div><div class="item-body"><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-line btn"></div></div></div>
+          <div class="item-card skel"><div class="skel-img"></div><div class="item-body"><div class="skel-line"></div><div class="skel-line short"></div><div class="skel-line btn"></div></div></div>
+        </div>
+        <div id="emptyState" class="empty" style="display:none;">No items match your search. Try another name or category.</div>
+      </section>
+
+      <aside class="cart-panel" id="cartPanel" aria-label="Your cart">
+        <div class="cart-panel-head">
+          <div>
+            <h2>Your order</h2>
+            <p class="sub">Table order &bull; Pay at counter</p>
+          </div>
+          <button type="button" class="cart-close-btn" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+        </div>
+        <button type="button" class="cart-back-btn" id="cartBackBtn">&#8592; Back to menu</button>
+        <div id="cartItems"><div class="cart-empty">Your cart is empty.<br><span style="font-size:.8rem">Add items or deals to get started.</span></div></div>
+        <div class="cart-totals" id="cartTotals" style="display:none;">
+          <div class="row"><span>Subtotal</span><span id="subtotalVal">Rs 0</span></div>
+          <div class="row total"><span>Total</span><span id="totalVal">Rs 0</span></div>
+        </div>
+        <div class="cart-form">
+          <input id="custName" type="text" placeholder="Your name (optional)" maxlength="60" />
+          <input id="custPhone" type="tel" placeholder="Phone (optional)" maxlength="40" />
+          <textarea id="orderNote" placeholder="Order note for kitchen (optional) e.g. less spicy, no onion"></textarea>
+        </div>
+        <div class="cart-actions">
+          <button class="btn btn-primary" id="placeOrderBtn">Place order</button>
+          <button class="btn btn-ghost" id="clearCartBtn" type="button">Clear cart</button>
+        </div>
+        <p class="muted" style="font-size:.76rem;margin:12px 0 0;line-height:1.5;">By placing order, you confirm this is for <strong id="confirmTable">your table</strong>. Payment is at counter.</p>
+      </aside>
+    </div>
+  </main>
+
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <div class="mobile-cart-bar" id="mobileCartBar" role="button" tabindex="0" aria-label="Open cart">
+    <div>
+      <strong id="mobileCartCount">0 items</strong>
+      <div><span id="mobileCartTotal">Rs 0</span></div>
+    </div>
+    <div class="btn btn-primary btn-sm">View cart</div>
+  </div>
+
+  <div class="modal" id="itemModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Customize item">
+      <div class="modal-hero">
+        <img id="modalImg" src="" alt="" />
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="badge" id="modalCat">Menu</div>
+        <h2 id="modalName" style="margin-top:10px;"></h2>
+        <p class="desc" id="modalDesc"></p>
+        <div class="modal-help muted" id="modalHelp" style="font-size:.8rem;margin:-4px 0 14px;line-height:1.5">Select size/portion and add-ons where available, then add to cart.</div>
+        <div id="modalOptions"></div>
+        <div class="opt-group">
+          <h3 id="noteLabel">Item note (optional)</h3>
+          <p class="hint">Any special request for this item.</p>
+          <input id="modalNote" class="note-input" type="text" placeholder="e.g. no mayo, extra crispy" maxlength="120" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div class="modal-qty">
+          <button type="button" id="qtyMinus">-</button>
+          <span id="qtyVal">1</span>
+          <button type="button" id="qtyPlus">+</button>
+        </div>
+        <button class="btn btn-primary modal-add" id="addToCartBtn">Add to cart - Rs 0</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="successModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Order placed" style="max-width:560px;">
+      <div class="success">
+        <div class="icon">&#10003;</div>
+        <h2>Order placed!</h2>
+        <p>Your order has been sent to the counter/kitchen.</p>
+        <div class="order-id" id="successOrderId">#</div>
+        <p><strong id="successTable"></strong></p>
+        <div class="status-track" id="statusTrack">
+          <span class="st on" data-st="placed">Placed</span>
+          <span class="st" data-st="accepted">Accepted</span>
+          <span class="st" data-st="preparing">Preparing</span>
+          <span class="st" data-st="ready">Ready</span>
+          <span class="st" data-st="served">Served</span>
+        </div>
+        <p class="muted" style="font-size:.83rem" id="successHint">Please pay at counter. Keep this screen open to see status updates.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
+          <button class="btn btn-primary" id="newOrderBtn">Order more</button>
+          <a class="btn btn-ghost" id="whatsappLink" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/public/js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,2979 @@
+{
+  "restaurants": {
+    "blanco": {
+      "slug": "blanco",
+      "name": "Blanco Bake Shop",
+      "tagline": "Baked with feeling",
+      "type": "Bakery & Cafe",
+      "currency": "PKR",
+      "phone": "+92 332 3861111",
+      "whatsapp": "923323861111",
+      "address": "Wah Cantt & Rawalpindi",
+      "theme": {
+        "accent": "#E57A2C",
+        "bg": "#F7F1EA"
+      },
+      "logoText": "BLANCO",
+      "about": "Fresh cakes, bakes and bites. Scan, order from your table, and we’ll take care of the rest.",
+      "ordering": {
+        "enabled": true,
+        "mode": "pay-at-counter",
+        "acceptNotes": true,
+        "serviceChargePercent": 0,
+        "taxPercent": 0
+      },
+      "categories": [
+        {
+          "id": "specials",
+          "name": "Blanco specials",
+          "note": "Signature bakes you'll only find here.",
+          "sort": 1,
+          "active": true
+        },
+        {
+          "id": "cakes",
+          "name": "Cakes",
+          "note": "Pick a size. Custom designs on the Custom orders page.",
+          "sort": 2,
+          "active": true
+        },
+        {
+          "id": "dry-cakes",
+          "name": "Dry & tea cakes",
+          "note": "For chai time.",
+          "sort": 3,
+          "active": true
+        },
+        {
+          "id": "cupcakes",
+          "name": "Cupcakes & lava cakes",
+          "note": "",
+          "sort": 4,
+          "active": true
+        },
+        {
+          "id": "pastries",
+          "name": "Pastries",
+          "note": "",
+          "sort": 5,
+          "active": true
+        },
+        {
+          "id": "donuts",
+          "name": "Donuts & brownies",
+          "note": "",
+          "sort": 6,
+          "active": true
+        },
+        {
+          "id": "desserts",
+          "name": "Desserts & sundaes",
+          "note": "",
+          "sort": 7,
+          "active": true
+        },
+        {
+          "id": "bakery",
+          "name": "Bakery",
+          "note": "Bread, patties, rusks, biscuits and cookies.",
+          "sort": 8,
+          "active": true
+        },
+        {
+          "id": "burgers",
+          "name": "Burgers",
+          "note": "",
+          "sort": 9,
+          "active": true
+        },
+        {
+          "id": "sandwiches",
+          "name": "Sandwiches & panini",
+          "note": "",
+          "sort": 10,
+          "active": true
+        },
+        {
+          "id": "pizza",
+          "name": "Pizza",
+          "note": "",
+          "sort": 11,
+          "active": true
+        },
+        {
+          "id": "sides",
+          "name": "Fries, wings & more",
+          "note": "",
+          "sort": 12,
+          "active": true
+        }
+      ],
+      "modifierGroups": [
+        {
+          "id": "mg_sweet",
+          "name": "Sweetness level",
+          "type": "single",
+          "required": false,
+          "min": 0,
+          "max": 1,
+          "options": [
+            {
+              "id": "mo_less_sugar",
+              "name": "Less sugar",
+              "price": 0
+            },
+            {
+              "id": "mo_normal_sugar",
+              "name": "Normal sweetness",
+              "price": 0
+            },
+            {
+              "id": "mo_extra_sweet",
+              "name": "Extra sweet",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "id": "mg_spice",
+          "name": "Spice level",
+          "type": "single",
+          "required": false,
+          "min": 0,
+          "max": 1,
+          "options": [
+            {
+              "id": "mo_mild",
+              "name": "Mild",
+              "price": 0
+            },
+            {
+              "id": "mo_medium",
+              "name": "Medium",
+              "price": 0
+            },
+            {
+              "id": "mo_spicy",
+              "name": "Spicy",
+              "price": 0
+            }
+          ]
+        },
+        {
+          "id": "mg_extras",
+          "name": "Add-ons",
+          "type": "multi",
+          "required": false,
+          "min": 0,
+          "max": 3,
+          "options": [
+            {
+              "id": "mo_extra_cheese",
+              "name": "Extra cheese",
+              "price": 150
+            },
+            {
+              "id": "mo_extra_sauce",
+              "name": "Extra sauce",
+              "price": 50
+            },
+            {
+              "id": "mo_whipped_cream",
+              "name": "Whipped cream",
+              "price": 100
+            }
+          ]
+        },
+        {
+          "id": "mg_notes",
+          "name": "Prep note (kitchen)",
+          "type": "single",
+          "required": false,
+          "min": 0,
+          "max": 1,
+          "options": [
+            {
+              "id": "mo_no_onion",
+              "name": "No onion",
+              "price": 0
+            },
+            {
+              "id": "mo_no_mayo",
+              "name": "No mayo",
+              "price": 0
+            },
+            {
+              "id": "mo_well_done",
+              "name": "Well done",
+              "price": 0
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "specials-dream-cake-0",
+          "name": "Dream Cake",
+          "categoryId": "specials",
+          "categoryName": "Blanco specials",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/dream-cake.jpg",
+          "sizes": [
+            {
+              "id": "specials-dream-cake-0-regular",
+              "label": "Regular",
+              "price": 1600
+            }
+          ],
+          "price": 1600,
+          "available": true,
+          "popular": true,
+          "modifierGroupIds": [],
+          "tags": [
+            "Blanco specials"
+          ]
+        },
+        {
+          "id": "specials-bento-cake-1",
+          "name": "Bento Cake",
+          "categoryId": "specials",
+          "categoryName": "Blanco specials",
+          "description": "Available sizes: ½ lb, 1 lb",
+          "image": "/assets/images/menu/bento-cake.jpg",
+          "sizes": [
+            {
+              "id": "specials-bento-cake-1-lb-0",
+              "label": "½ lb",
+              "price": 900
+            },
+            {
+              "id": "specials-bento-cake-1-1-lb-1",
+              "label": "1 lb",
+              "price": 1600
+            }
+          ],
+          "price": 900,
+          "available": true,
+          "popular": true,
+          "modifierGroupIds": [],
+          "tags": [
+            "Blanco specials"
+          ]
+        },
+        {
+          "id": "specials-lotus-cheesecake-2",
+          "name": "Lotus Cheesecake",
+          "categoryId": "specials",
+          "categoryName": "Blanco specials",
+          "description": "Available sizes: ½ lb, 1 lb",
+          "image": "/assets/images/menu/lotus-cheesecake.jpg",
+          "sizes": [
+            {
+              "id": "specials-lotus-cheesecake-2-lb-0",
+              "label": "½ lb",
+              "price": 1800
+            },
+            {
+              "id": "specials-lotus-cheesecake-2-1-lb-1",
+              "label": "1 lb",
+              "price": 0
+            }
+          ],
+          "price": 1800,
+          "available": true,
+          "popular": true,
+          "modifierGroupIds": [],
+          "tags": [
+            "Blanco specials"
+          ]
+        },
+        {
+          "id": "specials-banana-bread-slice-3",
+          "name": "Banana Bread Slice",
+          "categoryId": "specials",
+          "categoryName": "Blanco specials",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/banana-bread.jpg",
+          "sizes": [
+            {
+              "id": "specials-banana-bread-slice-3-regular",
+              "label": "Regular",
+              "price": 300
+            }
+          ],
+          "price": 300,
+          "available": true,
+          "popular": true,
+          "modifierGroupIds": [],
+          "tags": [
+            "Blanco specials"
+          ]
+        },
+        {
+          "id": "cakes-belgian-malt-cake-4",
+          "name": "Belgian Malt Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "/assets/images/menu/belgian-malt-cake.jpg",
+          "sizes": [
+            {
+              "id": "cakes-belgian-malt-cake-4-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-belgian-malt-cake-4-1-lb-1",
+              "label": "1 lb",
+              "price": 1450
+            },
+            {
+              "id": "cakes-belgian-malt-cake-4-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-belgian-malt-cake-4-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-lotus-three-milk-cake-5",
+          "name": "Lotus Three Milk Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "/assets/images/menu/lotus-three-milk-cake.jpg",
+          "sizes": [
+            {
+              "id": "cakes-lotus-three-milk-cake-5-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-lotus-three-milk-cake-5-1-lb-1",
+              "label": "1 lb",
+              "price": 1800
+            },
+            {
+              "id": "cakes-lotus-three-milk-cake-5-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-lotus-three-milk-cake-5-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-raffaello-cake-6",
+          "name": "Raffaello Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "/assets/images/menu/raffaello-cake.jpg",
+          "sizes": [
+            {
+              "id": "cakes-raffaello-cake-6-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-raffaello-cake-6-1-lb-1",
+              "label": "1 lb",
+              "price": 1800
+            },
+            {
+              "id": "cakes-raffaello-cake-6-2-lb-2",
+              "label": "2 lb",
+              "price": 3200
+            },
+            {
+              "id": "cakes-raffaello-cake-6-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-ferrero-rocher-cake-7",
+          "name": "Ferrero Rocher Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "/assets/images/menu/ferrero-rocher-cake.jpg",
+          "sizes": [
+            {
+              "id": "cakes-ferrero-rocher-cake-7-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-ferrero-rocher-cake-7-1-lb-1",
+              "label": "1 lb",
+              "price": 1800
+            },
+            {
+              "id": "cakes-ferrero-rocher-cake-7-2-lb-2",
+              "label": "2 lb",
+              "price": 3200
+            },
+            {
+              "id": "cakes-ferrero-rocher-cake-7-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-three-milk-cake-8",
+          "name": "Three Milk Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-three-milk-cake-8-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-three-milk-cake-8-1-lb-1",
+              "label": "1 lb",
+              "price": 1800
+            },
+            {
+              "id": "cakes-three-milk-cake-8-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-three-milk-cake-8-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-dairy-milk-cake-9",
+          "name": "Dairy Milk Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-dairy-milk-cake-9-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-dairy-milk-cake-9-1-lb-1",
+              "label": "1 lb",
+              "price": 1500
+            },
+            {
+              "id": "cakes-dairy-milk-cake-9-2-lb-2",
+              "label": "2 lb",
+              "price": 2600
+            },
+            {
+              "id": "cakes-dairy-milk-cake-9-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-milky-malt-cake-10",
+          "name": "Milky Malt Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-milky-malt-cake-10-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-milky-malt-cake-10-1-lb-1",
+              "label": "1 lb",
+              "price": 1500
+            },
+            {
+              "id": "cakes-milky-malt-cake-10-2-lb-2",
+              "label": "2 lb",
+              "price": 2400
+            },
+            {
+              "id": "cakes-milky-malt-cake-10-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-kit-kat-cake-11",
+          "name": "Kit Kat Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-kit-kat-cake-11-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-kit-kat-cake-11-1-lb-1",
+              "label": "1 lb",
+              "price": 1500
+            },
+            {
+              "id": "cakes-kit-kat-cake-11-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-kit-kat-cake-11-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-caramel-cake-12",
+          "name": "Caramel Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-caramel-cake-12-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-caramel-cake-12-1-lb-1",
+              "label": "1 lb",
+              "price": 1450
+            },
+            {
+              "id": "cakes-caramel-cake-12-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-caramel-cake-12-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-nutella-cake-13",
+          "name": "Nutella Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-nutella-cake-13-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-nutella-cake-13-1-lb-1",
+              "label": "1 lb",
+              "price": 1450
+            },
+            {
+              "id": "cakes-nutella-cake-13-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-nutella-cake-13-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-red-velvet-cake-14",
+          "name": "Red Velvet Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-red-velvet-cake-14-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-red-velvet-cake-14-1-lb-1",
+              "label": "1 lb",
+              "price": 1400
+            },
+            {
+              "id": "cakes-red-velvet-cake-14-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-red-velvet-cake-14-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-chocolate-fudge-cake-15",
+          "name": "Chocolate Fudge Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-chocolate-fudge-cake-15-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-chocolate-fudge-cake-15-1-lb-1",
+              "label": "1 lb",
+              "price": 1350
+            },
+            {
+              "id": "cakes-chocolate-fudge-cake-15-2-lb-2",
+              "label": "2 lb",
+              "price": 2400
+            },
+            {
+              "id": "cakes-chocolate-fudge-cake-15-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-chocolate-heaven-16",
+          "name": "Chocolate Heaven",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-chocolate-heaven-16-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-chocolate-heaven-16-1-lb-1",
+              "label": "1 lb",
+              "price": 1200
+            },
+            {
+              "id": "cakes-chocolate-heaven-16-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-chocolate-heaven-16-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-black-forest-cake-17",
+          "name": "Black Forest Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-black-forest-cake-17-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-black-forest-cake-17-1-lb-1",
+              "label": "1 lb",
+              "price": 1100
+            },
+            {
+              "id": "cakes-black-forest-cake-17-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-black-forest-cake-17-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-pineapple-cake-18",
+          "name": "Pineapple Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-pineapple-cake-18-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-pineapple-cake-18-1-lb-1",
+              "label": "1 lb",
+              "price": 1100
+            },
+            {
+              "id": "cakes-pineapple-cake-18-2-lb-2",
+              "label": "2 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-pineapple-cake-18-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "cakes-lotus-cake-19",
+          "name": "Lotus Cake",
+          "categoryId": "cakes",
+          "categoryName": "Cakes",
+          "description": "Available sizes: ½ lb, 1 lb, 2 lb, 3 lb",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cakes-lotus-cake-19-lb-0",
+              "label": "½ lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-lotus-cake-19-1-lb-1",
+              "label": "1 lb",
+              "price": 0
+            },
+            {
+              "id": "cakes-lotus-cake-19-2-lb-2",
+              "label": "2 lb",
+              "price": 3300
+            },
+            {
+              "id": "cakes-lotus-cake-19-3-lb-3",
+              "label": "3 lb",
+              "price": 0
+            }
+          ],
+          "price": 0,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cakes"
+          ]
+        },
+        {
+          "id": "dry-cakes-dry-cheese-cake-20",
+          "name": "Dry Cheese Cake",
+          "categoryId": "dry-cakes",
+          "categoryName": "Dry & tea cakes",
+          "description": "Available sizes: 1 lb, 2 lb",
+          "image": "/assets/images/menu/dry-cheese-cake.jpg",
+          "sizes": [
+            {
+              "id": "dry-cakes-dry-cheese-cake-20-1-lb-0",
+              "label": "1 lb",
+              "price": 890
+            },
+            {
+              "id": "dry-cakes-dry-cheese-cake-20-2-lb-1",
+              "label": "2 lb",
+              "price": 0
+            }
+          ],
+          "price": 890,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Dry & tea cakes"
+          ]
+        },
+        {
+          "id": "dry-cakes-wafer-dry-cake-21",
+          "name": "Wafer Dry Cake",
+          "categoryId": "dry-cakes",
+          "categoryName": "Dry & tea cakes",
+          "description": "Available sizes: 1 lb, 2 lb",
+          "image": "/assets/images/menu/wafer-dry-cake.jpg",
+          "sizes": [
+            {
+              "id": "dry-cakes-wafer-dry-cake-21-1-lb-0",
+              "label": "1 lb",
+              "price": 690
+            },
+            {
+              "id": "dry-cakes-wafer-dry-cake-21-2-lb-1",
+              "label": "2 lb",
+              "price": 0
+            }
+          ],
+          "price": 690,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Dry & tea cakes"
+          ]
+        },
+        {
+          "id": "dry-cakes-plain-dry-cake-22",
+          "name": "Plain Dry Cake",
+          "categoryId": "dry-cakes",
+          "categoryName": "Dry & tea cakes",
+          "description": "Available sizes: 1 lb, 2 lb",
+          "image": "/assets/images/menu/plain-dry-cake.jpg",
+          "sizes": [
+            {
+              "id": "dry-cakes-plain-dry-cake-22-1-lb-0",
+              "label": "1 lb",
+              "price": 690
+            },
+            {
+              "id": "dry-cakes-plain-dry-cake-22-2-lb-1",
+              "label": "2 lb",
+              "price": 0
+            }
+          ],
+          "price": 690,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Dry & tea cakes"
+          ]
+        },
+        {
+          "id": "dry-cakes-plain-tea-cake-23",
+          "name": "Plain Tea Cake",
+          "categoryId": "dry-cakes",
+          "categoryName": "Dry & tea cakes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/tea-cake.jpg",
+          "sizes": [
+            {
+              "id": "dry-cakes-plain-tea-cake-23-regular",
+              "label": "Regular",
+              "price": 400
+            }
+          ],
+          "price": 400,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Dry & tea cakes"
+          ]
+        },
+        {
+          "id": "dry-cakes-fruit-tea-cake-24",
+          "name": "Fruit Tea Cake",
+          "categoryId": "dry-cakes",
+          "categoryName": "Dry & tea cakes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "dry-cakes-fruit-tea-cake-24-regular",
+              "label": "Regular",
+              "price": 400
+            }
+          ],
+          "price": 400,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Dry & tea cakes"
+          ]
+        },
+        {
+          "id": "dry-cakes-marble-tea-cake-25",
+          "name": "Marble Tea Cake",
+          "categoryId": "dry-cakes",
+          "categoryName": "Dry & tea cakes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "dry-cakes-marble-tea-cake-25-regular",
+              "label": "Regular",
+              "price": 400
+            }
+          ],
+          "price": 400,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Dry & tea cakes"
+          ]
+        },
+        {
+          "id": "cupcakes-chocolate-cupcake-26",
+          "name": "Chocolate Cupcake",
+          "categoryId": "cupcakes",
+          "categoryName": "Cupcakes & lava cakes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/chocolate-cupcake.jpg",
+          "sizes": [
+            {
+              "id": "cupcakes-chocolate-cupcake-26-regular",
+              "label": "Regular",
+              "price": 350
+            }
+          ],
+          "price": 350,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cupcakes & lava cakes"
+          ]
+        },
+        {
+          "id": "cupcakes-red-velvet-cupcake-27",
+          "name": "Red Velvet Cupcake",
+          "categoryId": "cupcakes",
+          "categoryName": "Cupcakes & lava cakes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/red-velvet-cupcake.jpg",
+          "sizes": [
+            {
+              "id": "cupcakes-red-velvet-cupcake-27-regular",
+              "label": "Regular",
+              "price": 350
+            }
+          ],
+          "price": 350,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cupcakes & lava cakes"
+          ]
+        },
+        {
+          "id": "cupcakes-oreo-cupcake-28",
+          "name": "Oreo Cupcake",
+          "categoryId": "cupcakes",
+          "categoryName": "Cupcakes & lava cakes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/oreo-cupcake.jpg",
+          "sizes": [
+            {
+              "id": "cupcakes-oreo-cupcake-28-regular",
+              "label": "Regular",
+              "price": 350
+            }
+          ],
+          "price": 350,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cupcakes & lava cakes"
+          ]
+        },
+        {
+          "id": "cupcakes-caramel-cupcake-29",
+          "name": "Caramel Cupcake",
+          "categoryId": "cupcakes",
+          "categoryName": "Cupcakes & lava cakes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/caramel-cupcake.jpg",
+          "sizes": [
+            {
+              "id": "cupcakes-caramel-cupcake-29-regular",
+              "label": "Regular",
+              "price": 350
+            }
+          ],
+          "price": 350,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cupcakes & lava cakes"
+          ]
+        },
+        {
+          "id": "cupcakes-chocolate-molten-lava-cake-30",
+          "name": "Chocolate Molten Lava Cake",
+          "categoryId": "cupcakes",
+          "categoryName": "Cupcakes & lava cakes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cupcakes-chocolate-molten-lava-cake-30-regular",
+              "label": "Regular",
+              "price": 450
+            }
+          ],
+          "price": 450,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cupcakes & lava cakes"
+          ]
+        },
+        {
+          "id": "cupcakes-nutella-molten-lava-cake-31",
+          "name": "Nutella Molten Lava Cake",
+          "categoryId": "cupcakes",
+          "categoryName": "Cupcakes & lava cakes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "cupcakes-nutella-molten-lava-cake-31-regular",
+              "label": "Regular",
+              "price": 550
+            }
+          ],
+          "price": 550,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Cupcakes & lava cakes"
+          ]
+        },
+        {
+          "id": "pastries-red-velvet-pastry-32",
+          "name": "Red Velvet Pastry",
+          "categoryId": "pastries",
+          "categoryName": "Pastries",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/red-velvet-pastry.jpg",
+          "sizes": [
+            {
+              "id": "pastries-red-velvet-pastry-32-regular",
+              "label": "Regular",
+              "price": 300
+            }
+          ],
+          "price": 300,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_extras"
+          ],
+          "tags": [
+            "Pastries"
+          ]
+        },
+        {
+          "id": "pastries-pineapple-pastry-33",
+          "name": "Pineapple Pastry",
+          "categoryId": "pastries",
+          "categoryName": "Pastries",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/pineapple-pastry.jpg",
+          "sizes": [
+            {
+              "id": "pastries-pineapple-pastry-33-regular",
+              "label": "Regular",
+              "price": 300
+            }
+          ],
+          "price": 300,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_extras"
+          ],
+          "tags": [
+            "Pastries"
+          ]
+        },
+        {
+          "id": "pastries-kitkat-chocolate-pastry-34",
+          "name": "KitKat Chocolate Pastry",
+          "categoryId": "pastries",
+          "categoryName": "Pastries",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/kitkat-pastry.jpg",
+          "sizes": [
+            {
+              "id": "pastries-kitkat-chocolate-pastry-34-regular",
+              "label": "Regular",
+              "price": 350
+            }
+          ],
+          "price": 350,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_extras"
+          ],
+          "tags": [
+            "Pastries"
+          ]
+        },
+        {
+          "id": "pastries-dairy-milk-pastry-35",
+          "name": "Dairy Milk Pastry",
+          "categoryId": "pastries",
+          "categoryName": "Pastries",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/dairy-milk-pastry.jpg",
+          "sizes": [
+            {
+              "id": "pastries-dairy-milk-pastry-35-regular",
+              "label": "Regular",
+              "price": 350
+            }
+          ],
+          "price": 350,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_extras"
+          ],
+          "tags": [
+            "Pastries"
+          ]
+        },
+        {
+          "id": "pastries-nutella-pastry-36",
+          "name": "Nutella Pastry",
+          "categoryId": "pastries",
+          "categoryName": "Pastries",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "pastries-nutella-pastry-36-regular",
+              "label": "Regular",
+              "price": 350
+            }
+          ],
+          "price": 350,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_extras"
+          ],
+          "tags": [
+            "Pastries"
+          ]
+        },
+        {
+          "id": "pastries-lotus-pastry-37",
+          "name": "Lotus Pastry",
+          "categoryId": "pastries",
+          "categoryName": "Pastries",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "pastries-lotus-pastry-37-regular",
+              "label": "Regular",
+              "price": 380
+            }
+          ],
+          "price": 380,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_extras"
+          ],
+          "tags": [
+            "Pastries"
+          ]
+        },
+        {
+          "id": "donuts-plain-donut-38",
+          "name": "Plain Donut",
+          "categoryId": "donuts",
+          "categoryName": "Donuts & brownies",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/plain-donut.jpg",
+          "sizes": [
+            {
+              "id": "donuts-plain-donut-38-regular",
+              "label": "Regular",
+              "price": 300
+            }
+          ],
+          "price": 300,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Donuts & brownies"
+          ]
+        },
+        {
+          "id": "donuts-nutella-filled-donut-39",
+          "name": "Nutella Filled Donut",
+          "categoryId": "donuts",
+          "categoryName": "Donuts & brownies",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/filled-donut.jpg",
+          "sizes": [
+            {
+              "id": "donuts-nutella-filled-donut-39-regular",
+              "label": "Regular",
+              "price": 350
+            }
+          ],
+          "price": 350,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Donuts & brownies"
+          ]
+        },
+        {
+          "id": "donuts-lotus-filled-donut-40",
+          "name": "Lotus Filled Donut",
+          "categoryId": "donuts",
+          "categoryName": "Donuts & brownies",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/lotus-donut.jpg",
+          "sizes": [
+            {
+              "id": "donuts-lotus-filled-donut-40-regular",
+              "label": "Regular",
+              "price": 350
+            }
+          ],
+          "price": 350,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Donuts & brownies"
+          ]
+        },
+        {
+          "id": "donuts-chocolate-fudge-brownie-41",
+          "name": "Chocolate Fudge Brownie",
+          "categoryId": "donuts",
+          "categoryName": "Donuts & brownies",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/brownie.jpg",
+          "sizes": [
+            {
+              "id": "donuts-chocolate-fudge-brownie-41-regular",
+              "label": "Regular",
+              "price": 300
+            }
+          ],
+          "price": 300,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Donuts & brownies"
+          ]
+        },
+        {
+          "id": "desserts-macarons-42",
+          "name": "Macarons",
+          "categoryId": "desserts",
+          "categoryName": "Desserts & sundaes",
+          "description": "Available sizes: Box of 4, Box of 6",
+          "image": "/assets/images/menu/macarons.jpg",
+          "sizes": [
+            {
+              "id": "desserts-macarons-42-box-of-4-0",
+              "label": "Box of 4",
+              "price": 600
+            },
+            {
+              "id": "desserts-macarons-42-box-of-6-1",
+              "label": "Box of 6",
+              "price": 800
+            }
+          ],
+          "price": 600,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Desserts & sundaes"
+          ]
+        },
+        {
+          "id": "desserts-lemon-tart-43",
+          "name": "Lemon Tart",
+          "categoryId": "desserts",
+          "categoryName": "Desserts & sundaes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/lemon-tart.jpg",
+          "sizes": [
+            {
+              "id": "desserts-lemon-tart-43-regular",
+              "label": "Regular",
+              "price": 150
+            }
+          ],
+          "price": 150,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Desserts & sundaes"
+          ]
+        },
+        {
+          "id": "desserts-chocolate-tart-44",
+          "name": "Chocolate Tart",
+          "categoryId": "desserts",
+          "categoryName": "Desserts & sundaes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/chocolate-tart.jpg",
+          "sizes": [
+            {
+              "id": "desserts-chocolate-tart-44-regular",
+              "label": "Regular",
+              "price": 150
+            }
+          ],
+          "price": 150,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Desserts & sundaes"
+          ]
+        },
+        {
+          "id": "desserts-chocolate-balls-45",
+          "name": "Chocolate Balls",
+          "categoryId": "desserts",
+          "categoryName": "Desserts & sundaes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/chocolate-balls.jpg",
+          "sizes": [
+            {
+              "id": "desserts-chocolate-balls-45-regular",
+              "label": "Regular",
+              "price": 150
+            }
+          ],
+          "price": 150,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Desserts & sundaes"
+          ]
+        },
+        {
+          "id": "desserts-red-velvet-sundae-46",
+          "name": "Red Velvet Sundae",
+          "categoryId": "desserts",
+          "categoryName": "Desserts & sundaes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "desserts-red-velvet-sundae-46-regular",
+              "label": "Regular",
+              "price": 400
+            }
+          ],
+          "price": 400,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Desserts & sundaes"
+          ]
+        },
+        {
+          "id": "desserts-nutella-sundae-47",
+          "name": "Nutella Sundae",
+          "categoryId": "desserts",
+          "categoryName": "Desserts & sundaes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "desserts-nutella-sundae-47-regular",
+              "label": "Regular",
+              "price": 400
+            }
+          ],
+          "price": 400,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Desserts & sundaes"
+          ]
+        },
+        {
+          "id": "desserts-chocolate-fudge-sundae-48",
+          "name": "Chocolate Fudge Sundae",
+          "categoryId": "desserts",
+          "categoryName": "Desserts & sundaes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "desserts-chocolate-fudge-sundae-48-regular",
+              "label": "Regular",
+              "price": 400
+            }
+          ],
+          "price": 400,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Desserts & sundaes"
+          ]
+        },
+        {
+          "id": "desserts-three-milk-sundae-49",
+          "name": "Three Milk Sundae",
+          "categoryId": "desserts",
+          "categoryName": "Desserts & sundaes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "desserts-three-milk-sundae-49-regular",
+              "label": "Regular",
+              "price": 450
+            }
+          ],
+          "price": 450,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Desserts & sundaes"
+          ]
+        },
+        {
+          "id": "desserts-lotus-sundae-50",
+          "name": "Lotus Sundae",
+          "categoryId": "desserts",
+          "categoryName": "Desserts & sundaes",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "desserts-lotus-sundae-50-regular",
+              "label": "Regular",
+              "price": 450
+            }
+          ],
+          "price": 450,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_sweet",
+            "mg_extras"
+          ],
+          "tags": [
+            "Desserts & sundaes"
+          ]
+        },
+        {
+          "id": "bakery-milky-bread-51",
+          "name": "Milky Bread",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Available sizes: Small, Large",
+          "image": "/assets/images/menu/milky-bread.jpg",
+          "sizes": [
+            {
+              "id": "bakery-milky-bread-51-small-0",
+              "label": "Small",
+              "price": 200
+            },
+            {
+              "id": "bakery-milky-bread-51-large-1",
+              "label": "Large",
+              "price": 250
+            }
+          ],
+          "price": 200,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-plain-bread-52",
+          "name": "Plain Bread",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Available sizes: Small, Large",
+          "image": "/assets/images/menu/plain-bread.jpg",
+          "sizes": [
+            {
+              "id": "bakery-plain-bread-52-small-0",
+              "label": "Small",
+              "price": 160
+            },
+            {
+              "id": "bakery-plain-bread-52-large-1",
+              "label": "Large",
+              "price": 210
+            }
+          ],
+          "price": 160,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-chicken-pattie-53",
+          "name": "Chicken Pattie",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/chicken-pattie.jpg",
+          "sizes": [
+            {
+              "id": "bakery-chicken-pattie-53-regular",
+              "label": "Regular",
+              "price": 140
+            }
+          ],
+          "price": 140,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-cheese-pattie-54",
+          "name": "Cheese Pattie",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/cheese-pattie.jpg",
+          "sizes": [
+            {
+              "id": "bakery-cheese-pattie-54-regular",
+              "label": "Regular",
+              "price": 190
+            }
+          ],
+          "price": 190,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-tea-rusk-55",
+          "name": "Tea Rusk",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-tea-rusk-55-regular",
+              "label": "Regular",
+              "price": 230
+            }
+          ],
+          "price": 230,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-burger-bun-rusk-56",
+          "name": "Burger Bun Rusk",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-burger-bun-rusk-56-regular",
+              "label": "Regular",
+              "price": 220
+            }
+          ],
+          "price": 220,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-almond-rusk-57",
+          "name": "Almond Rusk",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-almond-rusk-57-regular",
+              "label": "Regular",
+              "price": 320
+            }
+          ],
+          "price": 320,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-channa-biscuit-58",
+          "name": "Channa Biscuit",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Available sizes: 250 g",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-channa-biscuit-58-250-g-0",
+              "label": "250 g",
+              "price": 330
+            }
+          ],
+          "price": 330,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-channa-biscuit-sugar-free-59",
+          "name": "Channa Biscuit, sugar free",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Available sizes: 250 g",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-channa-biscuit-sugar-free-59-250-g-0",
+              "label": "250 g",
+              "price": 330
+            }
+          ],
+          "price": 330,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-plain-biscuits-60",
+          "name": "Plain Biscuits",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Available sizes: 250 g",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-plain-biscuits-60-250-g-0",
+              "label": "250 g",
+              "price": 330
+            }
+          ],
+          "price": 330,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-coconut-biscuit-61",
+          "name": "Coconut Biscuit",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-coconut-biscuit-61-regular",
+              "label": "Regular",
+              "price": 380
+            }
+          ],
+          "price": 380,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-french-heart-62",
+          "name": "French Heart",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-french-heart-62-regular",
+              "label": "Regular",
+              "price": 380
+            }
+          ],
+          "price": 380,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-naan-khatai-63",
+          "name": "Naan Khatai",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-naan-khatai-63-regular",
+              "label": "Regular",
+              "price": 380
+            }
+          ],
+          "price": 380,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-besan-naan-khatai-64",
+          "name": "Besan Naan Khatai",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-besan-naan-khatai-64-regular",
+              "label": "Regular",
+              "price": 330
+            }
+          ],
+          "price": 330,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-nutella-cookie-65",
+          "name": "Nutella Cookie",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-nutella-cookie-65-regular",
+              "label": "Regular",
+              "price": 120
+            }
+          ],
+          "price": 120,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "bakery-chocolate-cookie-66",
+          "name": "Chocolate Cookie",
+          "categoryId": "bakery",
+          "categoryName": "Bakery",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "bakery-chocolate-cookie-66-regular",
+              "label": "Regular",
+              "price": 120
+            }
+          ],
+          "price": 120,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Bakery"
+          ]
+        },
+        {
+          "id": "burgers-zinger-burger-67",
+          "name": "Zinger Burger",
+          "categoryId": "burgers",
+          "categoryName": "Burgers",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/zinger-burger.jpg",
+          "sizes": [
+            {
+              "id": "burgers-zinger-burger-67-regular",
+              "label": "Regular",
+              "price": 690
+            }
+          ],
+          "price": 690,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Burgers"
+          ]
+        },
+        {
+          "id": "burgers-jalapeno-chicken-burger-68",
+          "name": "Jalapeno Chicken Burger",
+          "categoryId": "burgers",
+          "categoryName": "Burgers",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/jalapeno-burger.jpg",
+          "sizes": [
+            {
+              "id": "burgers-jalapeno-chicken-burger-68-regular",
+              "label": "Regular",
+              "price": 690
+            }
+          ],
+          "price": 690,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Burgers"
+          ]
+        },
+        {
+          "id": "burgers-smoke-chicken-burger-69",
+          "name": "Smoke Chicken Burger",
+          "categoryId": "burgers",
+          "categoryName": "Burgers",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/smoke-chicken-burger.jpg",
+          "sizes": [
+            {
+              "id": "burgers-smoke-chicken-burger-69-regular",
+              "label": "Regular",
+              "price": 690
+            }
+          ],
+          "price": 690,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Burgers"
+          ]
+        },
+        {
+          "id": "burgers-swiss-mushroom-burger-70",
+          "name": "Swiss Mushroom Burger",
+          "categoryId": "burgers",
+          "categoryName": "Burgers",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/mushroom-burger.jpg",
+          "sizes": [
+            {
+              "id": "burgers-swiss-mushroom-burger-70-regular",
+              "label": "Regular",
+              "price": 690
+            }
+          ],
+          "price": 690,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Burgers"
+          ]
+        },
+        {
+          "id": "burgers-grilled-chicken-burger-71",
+          "name": "Grilled Chicken Burger",
+          "categoryId": "burgers",
+          "categoryName": "Burgers",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "burgers-grilled-chicken-burger-71-regular",
+              "label": "Regular",
+              "price": 590
+            }
+          ],
+          "price": 590,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Burgers"
+          ]
+        },
+        {
+          "id": "burgers-crispy-chicken-burger-72",
+          "name": "Crispy Chicken Burger",
+          "categoryId": "burgers",
+          "categoryName": "Burgers",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "burgers-crispy-chicken-burger-72-regular",
+              "label": "Regular",
+              "price": 490
+            }
+          ],
+          "price": 490,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Burgers"
+          ]
+        },
+        {
+          "id": "burgers-kids-burger-73",
+          "name": "Kids Burger",
+          "categoryId": "burgers",
+          "categoryName": "Burgers",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "burgers-kids-burger-73-regular",
+              "label": "Regular",
+              "price": 390
+            }
+          ],
+          "price": 390,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Burgers"
+          ]
+        },
+        {
+          "id": "sandwiches-signature-sandwich-74",
+          "name": "Signature Sandwich",
+          "categoryId": "sandwiches",
+          "categoryName": "Sandwiches & panini",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/signature-sandwich.jpg",
+          "sizes": [
+            {
+              "id": "sandwiches-signature-sandwich-74-regular",
+              "label": "Regular",
+              "price": 590
+            }
+          ],
+          "price": 590,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Sandwiches & panini"
+          ]
+        },
+        {
+          "id": "sandwiches-smoke-chicken-sandwich-75",
+          "name": "Smoke Chicken Sandwich",
+          "categoryId": "sandwiches",
+          "categoryName": "Sandwiches & panini",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/smoke-chicken-sandwich.jpg",
+          "sizes": [
+            {
+              "id": "sandwiches-smoke-chicken-sandwich-75-regular",
+              "label": "Regular",
+              "price": 590
+            }
+          ],
+          "price": 590,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Sandwiches & panini"
+          ]
+        },
+        {
+          "id": "sandwiches-fajita-sandwich-76",
+          "name": "Fajita Sandwich",
+          "categoryId": "sandwiches",
+          "categoryName": "Sandwiches & panini",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/fajita-sandwich.jpg",
+          "sizes": [
+            {
+              "id": "sandwiches-fajita-sandwich-76-regular",
+              "label": "Regular",
+              "price": 590
+            }
+          ],
+          "price": 590,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Sandwiches & panini"
+          ]
+        },
+        {
+          "id": "sandwiches-bbq-chicken-panini-77",
+          "name": "BBQ Chicken Panini",
+          "categoryId": "sandwiches",
+          "categoryName": "Sandwiches & panini",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/bbq-panini.jpg",
+          "sizes": [
+            {
+              "id": "sandwiches-bbq-chicken-panini-77-regular",
+              "label": "Regular",
+              "price": 590
+            }
+          ],
+          "price": 590,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Sandwiches & panini"
+          ]
+        },
+        {
+          "id": "sandwiches-grilled-chicken-panini-78",
+          "name": "Grilled Chicken Panini",
+          "categoryId": "sandwiches",
+          "categoryName": "Sandwiches & panini",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "sandwiches-grilled-chicken-panini-78-regular",
+              "label": "Regular",
+              "price": 590
+            }
+          ],
+          "price": 590,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Sandwiches & panini"
+          ]
+        },
+        {
+          "id": "sandwiches-jalape-o-chicken-panini-79",
+          "name": "Jalapeño Chicken Panini",
+          "categoryId": "sandwiches",
+          "categoryName": "Sandwiches & panini",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "sandwiches-jalape-o-chicken-panini-79-regular",
+              "label": "Regular",
+              "price": 590
+            }
+          ],
+          "price": 590,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Sandwiches & panini"
+          ]
+        },
+        {
+          "id": "pizza-garden-fresh-pizza-80",
+          "name": "Garden Fresh Pizza",
+          "categoryId": "pizza",
+          "categoryName": "Pizza",
+          "description": "Available sizes: Small, Medium, Large, X-Large",
+          "image": "/assets/images/menu/garden-pizza.jpg",
+          "sizes": [
+            {
+              "id": "pizza-garden-fresh-pizza-80-small-0",
+              "label": "Small",
+              "price": 590
+            },
+            {
+              "id": "pizza-garden-fresh-pizza-80-medium-1",
+              "label": "Medium",
+              "price": 790
+            },
+            {
+              "id": "pizza-garden-fresh-pizza-80-large-2",
+              "label": "Large",
+              "price": 1090
+            },
+            {
+              "id": "pizza-garden-fresh-pizza-80-x-large-3",
+              "label": "X-Large",
+              "price": 1490
+            }
+          ],
+          "price": 590,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [
+            "mg_spice",
+            "mg_notes",
+            "mg_extras"
+          ],
+          "tags": [
+            "Pizza"
+          ]
+        },
+        {
+          "id": "sides-fried-wings-81",
+          "name": "Fried Wings",
+          "categoryId": "sides",
+          "categoryName": "Fries, wings & more",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/fried-wings.jpg",
+          "sizes": [
+            {
+              "id": "sides-fried-wings-81-regular",
+              "label": "Regular",
+              "price": 490
+            }
+          ],
+          "price": 490,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Fries, wings & more"
+          ]
+        },
+        {
+          "id": "sides-grilled-wings-82",
+          "name": "Grilled Wings",
+          "categoryId": "sides",
+          "categoryName": "Fries, wings & more",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/grilled-wings.jpg",
+          "sizes": [
+            {
+              "id": "sides-grilled-wings-82-regular",
+              "label": "Regular",
+              "price": 490
+            }
+          ],
+          "price": 490,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Fries, wings & more"
+          ]
+        },
+        {
+          "id": "sides-garlic-mayo-fries-83",
+          "name": "Garlic Mayo Fries",
+          "categoryId": "sides",
+          "categoryName": "Fries, wings & more",
+          "description": "Available sizes: 300 ml, 400 ml",
+          "image": "/assets/images/menu/garlic-fries.jpg",
+          "sizes": [
+            {
+              "id": "sides-garlic-mayo-fries-83-300-ml-0",
+              "label": "300 ml",
+              "price": 300
+            },
+            {
+              "id": "sides-garlic-mayo-fries-83-400-ml-1",
+              "label": "400 ml",
+              "price": 450
+            }
+          ],
+          "price": 300,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Fries, wings & more"
+          ]
+        },
+        {
+          "id": "sides-loaded-fries-84",
+          "name": "Loaded Fries",
+          "categoryId": "sides",
+          "categoryName": "Fries, wings & more",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "/assets/images/menu/loaded-fries.jpg",
+          "sizes": [
+            {
+              "id": "sides-loaded-fries-84-regular",
+              "label": "Regular",
+              "price": 600
+            }
+          ],
+          "price": 600,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Fries, wings & more"
+          ]
+        },
+        {
+          "id": "sides-chicken-chow-mein-85",
+          "name": "Chicken Chow Mein",
+          "categoryId": "sides",
+          "categoryName": "Fries, wings & more",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "sides-chicken-chow-mein-85-regular",
+              "label": "Regular",
+              "price": 990
+            }
+          ],
+          "price": 990,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Fries, wings & more"
+          ]
+        },
+        {
+          "id": "sides-vegetable-chow-mein-86",
+          "name": "Vegetable Chow Mein",
+          "categoryId": "sides",
+          "categoryName": "Fries, wings & more",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "sides-vegetable-chow-mein-86-regular",
+              "label": "Regular",
+              "price": 690
+            }
+          ],
+          "price": 690,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Fries, wings & more"
+          ]
+        },
+        {
+          "id": "sides-shashlik-stick-87",
+          "name": "Shashlik Stick",
+          "categoryId": "sides",
+          "categoryName": "Fries, wings & more",
+          "description": "Freshly prepared at Blanco Bake Shop.",
+          "image": "",
+          "sizes": [
+            {
+              "id": "sides-shashlik-stick-87-regular",
+              "label": "Regular",
+              "price": 200
+            }
+          ],
+          "price": 200,
+          "available": true,
+          "popular": false,
+          "modifierGroupIds": [],
+          "tags": [
+            "Fries, wings & more"
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "deal_dream_combo",
+          "name": "Dream Cake Slice + Drink",
+          "description": "A sweet combo for one. Perfect after-meal treat.",
+          "type": "bundle",
+          "price": 750,
+          "originalPrice": 900,
+          "image": "/assets/images/menu/dream-cake.jpg",
+          "active": true,
+          "schedule": "All day",
+          "itemsLabel": "Dream Cake slice + cold drink",
+          "tags": [
+            "Deal",
+            "Popular"
+          ]
+        },
+        {
+          "id": "deal_burger_fries",
+          "name": "Burger & Fries Deal",
+          "description": "Any classic burger vibe with loaded fries energy. Great value.",
+          "type": "combo",
+          "price": 990,
+          "originalPrice": 1150,
+          "image": "/assets/images/menu/zinger-burger.jpg",
+          "active": true,
+          "schedule": "12:00 PM - 11:00 PM",
+          "itemsLabel": "Zinger burger + fries + dip",
+          "tags": [
+            "Combo"
+          ]
+        },
+        {
+          "id": "deal_family_tea",
+          "name": "Family Tea Time",
+          "description": "Tea-time box for sharing with friends/family.",
+          "type": "bundle",
+          "price": 1450,
+          "originalPrice": 1700,
+          "image": "/assets/images/menu/chicken-pattie.jpg",
+          "active": true,
+          "schedule": "3:00 PM - 8:00 PM",
+          "itemsLabel": "Patties + pastries assortment + tea cake slices",
+          "tags": [
+            "Family"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "id": "t1",
+          "label": "Table 1",
+          "code": "T1",
+          "active": true
+        },
+        {
+          "id": "t2",
+          "label": "Table 2",
+          "code": "T2",
+          "active": true
+        },
+        {
+          "id": "t3",
+          "label": "Table 3",
+          "code": "T3",
+          "active": true
+        },
+        {
+          "id": "t4",
+          "label": "Table 4",
+          "code": "T4",
+          "active": true
+        },
+        {
+          "id": "t5",
+          "label": "Table 5",
+          "code": "T5",
+          "active": true
+        },
+        {
+          "id": "t6",
+          "label": "Table 6",
+          "code": "T6",
+          "active": true
+        },
+        {
+          "id": "t7",
+          "label": "Table 7",
+          "code": "T7",
+          "active": true
+        },
+        {
+          "id": "t8",
+          "label": "Table 8",
+          "code": "T8",
+          "active": true
+        },
+        {
+          "id": "t9",
+          "label": "Table 9",
+          "code": "T9",
+          "active": true
+        },
+        {
+          "id": "t10",
+          "label": "Table 10",
+          "code": "T10",
+          "active": true
+        },
+        {
+          "id": "t11",
+          "label": "Table 11",
+          "code": "T11",
+          "active": true
+        },
+        {
+          "id": "t12",
+          "label": "Table 12",
+          "code": "T12",
+          "active": true
+        }
+      ],
+      "createdAt": "2026-12-14T09:12:12.512Z",
+      "updatedAt": "2026-12-14T09:12:12.514Z"
+    }
+  },
+  "orders": [
+    {
+      "id": "ord_dvtsmto4lmjn",
+      "shortCode": "B197091",
+      "restaurantSlug": "blanco",
+      "restaurantName": "Blanco Bake Shop",
+      "tableId": "t3",
+      "tableLabel": "Table 3",
+      "tableCode": "T3",
+      "items": [
+        {
+          "type": "deal",
+          "id": "deal_burger_fries",
+          "name": "Burger & Fries Deal",
+          "qty": 1,
+          "unitPrice": 990,
+          "modifiers": [],
+          "note": "",
+          "lineTotal": 990,
+          "image": "/assets/images/menu/zinger-burger.jpg"
+        },
+        {
+          "type": "item",
+          "id": "cakes-lotus-three-milk-cake-5",
+          "name": "Lotus Three Milk Cake",
+          "sizeId": "cakes-lotus-three-milk-cake-5-1-lb-1",
+          "sizeLabel": "1 lb",
+          "qty": 1,
+          "basePrice": 1800,
+          "modifiers": [],
+          "note": "",
+          "unitPrice": 1800,
+          "lineTotal": 1800,
+          "image": "/assets/images/menu/lotus-three-milk-cake.jpg"
+        }
+      ],
+      "totals": {
+        "subtotal": 2790,
+        "tax": 0,
+        "service": 0,
+        "total": 2790,
+        "currency": "PKR"
+      },
+      "customer": {
+        "name": "shawaz",
+        "phone": "fa"
+      },
+      "note": "make it less creamy",
+      "status": "placed",
+      "paymentMethod": "pay-at-counter",
+      "createdAt": "2026-12-14T09:56:37.092Z",
+      "updatedAt": "2026-12-14T09:56:37.092Z"
+    },
+    {
+      "id": "ord_7hwie036awcf",
+      "shortCode": "B696575",
+      "restaurantSlug": "blanco",
+      "restaurantName": "Blanco Bake Shop",
+      "tableId": "t1",
+      "tableLabel": "Table 1",
+      "tableCode": "T1",
+      "items": [
+        {
+          "type": "deal",
+          "id": "deal_dream_combo",
+          "name": "Dream Cake Slice + Drink",
+          "qty": 1,
+          "unitPrice": 750,
+          "modifiers": [],
+          "note": "",
+          "lineTotal": 750,
+          "image": "/assets/images/menu/dream-cake.jpg"
+        }
+      ],
+      "totals": {
+        "subtotal": 750,
+        "tax": 0,
+        "service": 0,
+        "total": 750,
+        "currency": "PKR"
+      },
+      "customer": {
+        "name": "",
+        "phone": ""
+      },
+      "note": "",
+      "status": "placed",
+      "paymentMethod": "pay-at-counter",
+      "createdAt": "2026-12-14T09:48:16.575Z",
+      "updatedAt": "2026-12-14T09:48:16.575Z"
+    },
+    {
+      "id": "ord_pnbowylh8aly",
+      "shortCode": "B575094",
+      "restaurantSlug": "blanco",
+      "restaurantName": "Blanco Bake Shop",
+      "tableId": "t1",
+      "tableLabel": "Table 1",
+      "tableCode": "T1",
+      "items": [
+        {
+          "type": "item",
+          "id": "specials-dream-cake-0",
+          "name": "Dream Cake",
+          "sizeId": "specials-dream-cake-0-regular",
+          "sizeLabel": "Regular",
+          "qty": 1,
+          "basePrice": 1600,
+          "modifiers": [],
+          "note": "",
+          "unitPrice": 1600,
+          "lineTotal": 1600,
+          "image": "/assets/images/menu/dream-cake.jpg"
+        }
+      ],
+      "totals": {
+        "subtotal": 1600,
+        "tax": 0,
+        "service": 0,
+        "total": 1600,
+        "currency": "PKR"
+      },
+      "customer": {
+        "name": "Shawaiz",
+        "phone": ""
+      },
+      "note": "",
+      "status": "placed",
+      "paymentMethod": "pay-at-counter",
+      "createdAt": "2026-12-14T09:46:15.094Z",
+      "updatedAt": "2026-12-14T09:46:15.094Z"
+    },
+    {
+      "id": "ord_otbye89g799x",
+      "shortCode": "B526709",
+      "restaurantSlug": "blanco",
+      "restaurantName": "Blanco Bake Shop",
+      "tableId": "t1",
+      "tableLabel": "Table 1",
+      "tableCode": "T1",
+      "items": [
+        {
+          "type": "item",
+          "id": "specials-dream-cake-0",
+          "name": "Dream Cake",
+          "sizeId": "specials-dream-cake-0-regular",
+          "sizeLabel": "Regular",
+          "qty": 1,
+          "basePrice": 1600,
+          "modifiers": [],
+          "note": "",
+          "unitPrice": 1600,
+          "lineTotal": 1600,
+          "image": "/assets/images/menu/dream-cake.jpg"
+        }
+      ],
+      "totals": {
+        "subtotal": 1600,
+        "tax": 0,
+        "service": 0,
+        "total": 1600,
+        "currency": "PKR"
+      },
+      "customer": {
+        "name": "Shawaiz",
+        "phone": ""
+      },
+      "note": "",
+      "status": "placed",
+      "paymentMethod": "pay-at-counter",
+      "createdAt": "2026-12-14T09:45:26.709Z",
+      "updatedAt": "2026-12-14T09:45:26.709Z"
+    },
+    {
+      "id": "ord_9usovkm00yoj",
+      "shortCode": "B553427",
+      "restaurantSlug": "blanco",
+      "restaurantName": "Blanco Bake Shop",
+      "tableId": "t3",
+      "tableLabel": "Table 3",
+      "tableCode": "T3",
+      "items": [
+        {
+          "type": "item",
+          "id": "burgers-zinger-burger-67",
+          "name": "Zinger Burger",
+          "sizeId": "burgers-zinger-burger-67-regular",
+          "sizeLabel": "Regular",
+          "qty": 2,
+          "basePrice": 690,
+          "modifiers": [
+            {
+              "groupId": "mg_spice",
+              "groupName": "Spice level",
+              "optionId": "mo_mild",
+              "optionName": "Mild",
+              "price": 0
+            },
+            {
+              "groupId": "mg_extras",
+              "groupName": "Add-ons",
+              "optionId": "mo_extra_cheese",
+              "optionName": "Extra cheese",
+              "price": 150
+            }
+          ],
+          "note": "extra crispy",
+          "unitPrice": 840,
+          "lineTotal": 1680,
+          "image": "/assets/images/menu/zinger-burger.jpg"
+        },
+        {
+          "type": "deal",
+          "id": "deal_burger_fries",
+          "name": "Burger & Fries Deal",
+          "qty": 1,
+          "unitPrice": 990,
+          "modifiers": [],
+          "note": "",
+          "lineTotal": 990,
+          "image": "/assets/images/menu/zinger-burger.jpg"
+        }
+      ],
+      "totals": {
+        "subtotal": 2670,
+        "tax": 0,
+        "service": 0,
+        "total": 2670,
+        "currency": "PKR"
+      },
+      "customer": {
+        "name": "Test User",
+        "phone": "03001234567"
+      },
+      "note": "No onion please",
+      "status": "placed",
+      "paymentMethod": "pay-at-counter",
+      "createdAt": "2026-12-14T09:12:33.427Z",
+      "updatedAt": "2026-12-14T09:12:33.429Z"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - QR Menu System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/css/app.css" />
+</head>
+<body>
+  <div class="container dash">
+    <div class="dash-head">
+      <div>
+        <p class="badge">Admin Setup</p>
+        <h1 id="adminTitle">Restaurant Admin</h1>
+        <p id="adminSub">Manage menu, deals, tables and QR links. Changes go live instantly (no QR reprint needed).</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-ghost" id="dashLink" href="#">Reception dashboard</a>
+        <a class="btn btn-ghost" id="menuLink" href="#" target="_blank">Open customer menu</a>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-bottom:18px;">
+      <strong>How QR works:</strong> Each table gets a unique stable QR/link (contains table number). All tables show the same live menu.
+      When you change menu items, deals, or availability here, customers see it immediately — <strong>no need to remake or reprint QR codes</strong>.
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Restaurant settings</h2>
+        <div class="field"><label>Restaurant name</label><input id="rName"></div>
+        <div class="field"><label>Type / tagline</label><input id="rType" placeholder="Bakery & Cafe"></div>
+        <div class="field"><label>Address</label><input id="rAddress"></div>
+        <div class="field"><label>Phone</label><input id="rPhone"></div>
+        <div class="field"><label>WhatsApp number (no +)</label><input id="rWhatsapp" placeholder="923323861111"></div>
+        <div class="field"><label>About / note shown to customers</label><textarea id="rAbout"></textarea></div>
+        <button class="btn btn-primary" id="saveRestaurantBtn">Save settings</button>
+        <span id="saveMsg" class="muted" style="margin-left:10px;font-size:.85rem"></span>
+      </section>
+
+      <section class="panel">
+        <h2>Add a deal / combo</h2>
+        <div class="field"><label>Deal name</label><input id="dName" placeholder="Burger + Fries Combo"></div>
+        <div class="field"><label>Description</label><input id="dDesc" placeholder="What's included / why it's good"></div>
+        <div class="grid-2">
+          <div class="field"><label>Price (PKR)</label><input id="dPrice" type="number" min="0" placeholder="990"></div>
+          <div class="field"><label>Original price (optional)</label><input id="dOldPrice" type="number" min="0" placeholder="1150"></div>
+        </div>
+        <div class="field"><label>Items label</label><input id="dItems" placeholder="Zinger burger + fries + dip"></div>
+        <div class="field"><label>Schedule / note</label><input id="dSchedule" placeholder="All day / 12:00 PM - 11:00 PM"></div>
+        <div class="field"><label>Image path/URL (optional)</label><input id="dImage" placeholder="/assets/images/menu/zinger-burger.jpg"></div>
+        <button class="btn btn-primary" id="addDealBtn">Add deal</button>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Deals & combos</h2>
+      <p class="muted" style="margin-top:-6px;margin-bottom:14px;font-size:.88rem">Toggle deals on/off or remove them. Changes appear on customer menu instantly.</p>
+      <div id="dealsList" class="list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Menu items (availability & quick edit)</h2>
+      <p class="muted" style="margin-top:-6px;margin-bottom:14px;font-size:.88rem">Turn items on/off when out of stock. You can also adjust base price. (For full menu structure, edit the seed/data source.)</p>
+      <div class="field" style="max-width:360px"><label>Filter items</label><input id="itemFilter" placeholder="Search item name..."></div>
+      <div id="itemsList" class="list" style="max-height:520px;overflow:auto"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Tables & QR codes</h2>
+      <p class="muted" style="margin-top:-6px;margin-bottom:14px;font-size:.88rem">Each table has a unique stable link/QR. Print and place on table. The table number is carried in the link so orders show the right table.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
+        <div class="field" style="margin:0;min-width:160px"><label>Add tables</label><input id="addTableCount" type="number" min="1" max="50" value="1"></div>
+        <button class="btn btn-primary" id="addTablesBtn">Add table(s)</button>
+        <button class="btn btn-ghost" id="printQrBtn">Print QR sheet</button>
+      </div>
+      <div id="qrGrid" class="qr-grid"></div>
+    </section>
+  </div>
+
+  <script src="/public/js/admin.js"></script>
+</body>
+</html>
