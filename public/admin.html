@@ -20,6 +20,7 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-ghost" id="dashLink" href="#">Reception dashboard</a>
         <a class="btn btn-ghost" id="menuLink" href="#" target="_blank">Open customer menu</a>
+        <a class="btn btn-ghost" href="/logout">Log out</a>
       </div>
     </div>
 
@@ -37,6 +38,7 @@
         <div class="field"><label>Phone</label><input id="rPhone"></div>
         <div class="field"><label>WhatsApp number (no +)</label><input id="rWhatsapp" placeholder="923323861111"></div>
         <div class="field"><label>About / note shown to customers</label><textarea id="rAbout"></textarea></div>
+        <div class="field"><label style="display:flex;gap:8px;align-items:center"><input id="orderEnabled" type="checkbox" checked> Accept orders from the customer menu</label></div>
         <button class="btn btn-primary" id="saveRestaurantBtn">Save settings</button>
         <span id="saveMsg" class="muted" style="margin-left:10px;font-size:.85rem"></span>
       </section>
@@ -57,15 +59,32 @@
     </div>
 
     <section class="panel">
+      <h2>Categories</h2>
+      <p class="muted" style="margin-top:-6px;margin-bottom:14px;font-size:.88rem">Hide a whole category or change its display order on the customer menu.</p>
+      <div id="categoriesList" class="list"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px">
+        <div class="field" style="margin:0"><label>New category</label><input id="newCategoryName" placeholder="Drinks"></div>
+        <button class="btn btn-ghost" id="addCategoryBtn">Add category</button>
+      </div>
+    </section>
+
+    <section class="panel">
       <h2>Deals & combos</h2>
-      <p class="muted" style="margin-top:-6px;margin-bottom:14px;font-size:.88rem">Toggle deals on/off or remove them. Changes appear on customer menu instantly.</p>
+      <p class="muted" style="margin-top:-6px;margin-bottom:14px;font-size:.88rem">Edit, toggle or remove deals. Changes appear on customer menu instantly.</p>
       <div id="dealsList" class="list"></div>
     </section>
 
     <section class="panel">
       <h2>Menu items (availability & quick edit)</h2>
-      <p class="muted" style="margin-top:-6px;margin-bottom:14px;font-size:.88rem">Turn items on/off when out of stock. You can also adjust base price. (For full menu structure, edit the seed/data source.)</p>
-      <div class="field" style="max-width:360px"><label>Filter items</label><input id="itemFilter" placeholder="Search item name..."></div>
+      <p class="muted" style="margin-top:-6px;margin-bottom:14px;font-size:.88rem">Add, edit, hide or delete items. Prices are always recalculated by the server when an order is placed.</p>
+      <div class="grid-2" style="align-items:end">
+        <div class="field"><label>Item name</label><input id="iName" placeholder=" item name"></div>
+        <div class="field"><label>Category</label><select id="iCat"></select></div>
+        <div class="field"><label>Base price (PKR)</label><input id="iPrice" type="number" min="0" placeholder="450"></div>
+        <div class="field"><label>Image path/URL (optional)</label><input id="iImage" placeholder="/assets/images/menu/..."></div>
+      </div>
+      <button class="btn btn-primary" id="addItemBtn">Add item</button>
+      <div class="field" style="max-width:360px;margin-top:18px"><label>Filter items</label><input id="itemFilter" placeholder="Search item name..."></div>
       <div id="itemsList" class="list" style="max-height:520px;overflow:auto"></div>
     </section>
 
@@ -78,7 +97,19 @@
         <button class="btn btn-ghost" id="printQrBtn">Print QR sheet</button>
       </div>
       <div id="qrGrid" class="qr-grid"></div>
+      <p class="muted" id="qrWarning" style="font-size:.82rem;margin-top:12px"></p>
     </section>
+  </div>
+
+  <div class="modal" id="editorModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editorTitle" style="max-width:560px">
+      <div class="modal-top"><h2 id="editorTitle">Edit</h2><button class="modal-close" id="editorClose" aria-label="Close">&times;</button></div>
+      <div id="editorFields" class="field" style="max-height:55vh;overflow:auto"></div>
+      <div class="modal-foot" style="justify-content:flex-end">
+        <button class="btn btn-ghost" id="editorCancel">Cancel</button>
+        <button class="btn btn-primary" id="editorSave">Save</button>
+      </div>
+    </div>
   </div>
 
   <script src="/public/js/admin.js"></script>

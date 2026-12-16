@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Login - QR Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/css/app.css" />
+  <style>
+    .login-wrap{max-width:420px;margin:12vh auto;padding:0 18px}
+    .login-card{background:var(--card,#fff);border-radius:22px;padding:32px;box-shadow:0 18px 50px rgba(60,37,24,.12);border:1px solid #eee}
+    .login-card h1{margin:6px 0 6px;font-family:'Playfair Display',serif;font-size:30px}
+    .login-card p{color:#7a6758;margin:0 0 22px;font-size:14px}
+    .login-card label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+    .login-card input{width:100%;padding:13px 14px;border:1px solid #ddd;border-radius:12px;font-size:15px;margin-bottom:16px;box-sizing:border-box}
+    .login-card .btn{width:100%}
+    .login-msg{min-height:20px;margin-top:12px;font-size:13px;color:#b23b3b}
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <p class="badge">Staff access</p>
+      <h1>Log in</h1>
+      <p>Enter the admin password to manage the menu and reception dashboard.</p>
+      <form id="loginForm">
+        <label for="password">Admin password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200" />
+        <button class="btn btn-primary" id="loginBtn" type="submit">Log in</button>
+      </form>
+      <div class="login-msg" id="loginMsg" role="alert" aria-live="polite"></div>
+      <a href="/" style="display:inline-block;margin-top:16px;font-size:13px;color:#8a7565">Back to customer menu</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var form = document.getElementById('loginForm');
+      var msg = document.getElementById('loginMsg');
+      var btn = document.getElementById('loginBtn');
+      function next() {
+        var m = new URLSearchParams(location.search).get('next') || '';
+        return m.startsWith('/') && !m.startsWith('//') ? m : '/dashboard/blanco';
+      }
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        btn.disabled = true; msg.textContent = 'Signing in...';
+        try {
+          var res = await fetch('/api/auth/login', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: document.getElementById('password').value, next: next() })
+          });
+          var data = await res.json().catch(function(){ return {}; });
+          if (!res.ok) throw new Error(data.error || 'Login failed.');
+          location.href = data.next || next();
+        } catch (err) {
+          msg.textContent = err.message || 'Login failed.';
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

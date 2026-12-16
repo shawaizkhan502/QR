@@ -2737,6 +2737,129 @@
   },
   "orders": [
     {
+      "id": "ord_2yghqobqio31",
+      "shortCode": "B341101",
+      "restaurantSlug": "blanco",
+      "restaurantName": "Blanco Bake Shop",
+      "tableId": "t5",
+      "tableLabel": "Table 5",
+      "tableCode": "T5",
+      "items": [
+        {
+          "type": "deal",
+          "id": "deal_dream_combo",
+          "name": "Dream Cake Slice + Drink",
+          "qty": 1,
+          "unitPrice": 750,
+          "modifiers": [],
+          "note": "",
+          "lineTotal": 750,
+          "image": "/assets/images/menu/dream-cake.jpg"
+        },
+        {
+          "type": "item",
+          "id": "cakes-lotus-three-milk-cake-5",
+          "name": "Lotus Three Milk Cake",
+          "sizeId": "cakes-lotus-three-milk-cake-5-1-lb-1",
+          "sizeLabel": "1 lb",
+          "qty": 1,
+          "basePrice": 1800,
+          "modifiers": [
+            {
+              "groupId": "mg_extras",
+              "groupName": "Add-ons",
+              "optionId": "mo_whipped_cream",
+              "optionName": "Whipped cream",
+              "price": 100
+            }
+          ],
+          "note": "",
+          "unitPrice": 1900,
+          "lineTotal": 1900,
+          "image": "/assets/images/menu/lotus-three-milk-cake.jpg"
+        }
+      ],
+      "totals": {
+        "subtotal": 2650,
+        "tax": 0,
+        "service": 0,
+        "total": 2650,
+        "currency": "PKR"
+      },
+      "subtotal": 2650,
+      "total": 2650,
+      "currency": "PKR",
+      "customer": {
+        "name": "Total Test",
+        "phone": "03000000000"
+      },
+      "note": "total check",
+      "status": "accepted",
+      "paymentMethod": "pay-at-counter",
+      "createdAt": "2026-12-16T08:05:41.101Z",
+      "updatedAt": "2026-12-16T08:05:41.245Z"
+    },
+    {
+      "id": "ord_n6179mbgv2xu",
+      "shortCode": "B240610",
+      "restaurantSlug": "blanco",
+      "restaurantName": "Blanco Bake Shop",
+      "tableId": "t3",
+      "tableLabel": "Table 3",
+      "tableCode": "T3",
+      "items": [
+        {
+          "type": "deal",
+          "id": "deal_dream_combo",
+          "name": "Dream Cake Slice + Drink",
+          "qty": 1,
+          "unitPrice": 750,
+          "modifiers": [],
+          "note": "no ice",
+          "lineTotal": 750,
+          "image": "/assets/images/menu/dream-cake.jpg"
+        },
+        {
+          "type": "item",
+          "id": "cakes-lotus-three-milk-cake-5",
+          "name": "Lotus Three Milk Cake",
+          "sizeId": "cakes-lotus-three-milk-cake-5-1-lb-1",
+          "sizeLabel": "1 lb",
+          "qty": 1,
+          "basePrice": 1800,
+          "modifiers": [
+            {
+              "groupId": "mg_extras",
+              "groupName": "Add-ons",
+              "optionId": "mo_whipped_cream",
+              "optionName": "Whipped cream",
+              "price": 100
+            }
+          ],
+          "note": "write happy birthday",
+          "unitPrice": 1900,
+          "lineTotal": 1900,
+          "image": "/assets/images/menu/lotus-three-milk-cake.jpg"
+        }
+      ],
+      "totals": {
+        "subtotal": 2650,
+        "tax": 0,
+        "service": 0,
+        "total": 2650,
+        "currency": "PKR"
+      },
+      "customer": {
+        "name": "Test User",
+        "phone": "03001234567"
+      },
+      "note": "test order",
+      "status": "served",
+      "paymentMethod": "pay-at-counter",
+      "createdAt": "2026-12-16T07:47:20.610Z",
+      "updatedAt": "2026-12-16T07:58:59.895Z"
+    },
+    {
       "id": "ord_dvtsmto4lmjn",
       "shortCode": "B197091",
       "restaurantSlug": "blanco",
@@ -2783,10 +2906,10 @@
         "phone": "fa"
       },
       "note": "make it less creamy",
-      "status": "placed",
+      "status": "served",
       "paymentMethod": "pay-at-counter",
       "createdAt": "2026-12-14T09:56:37.092Z",
-      "updatedAt": "2026-12-14T09:56:37.092Z"
+      "updatedAt": "2026-12-16T08:08:36.493Z"
     },
     {
       "id": "ord_7hwie036awcf",
@@ -2821,10 +2944,10 @@
         "phone": ""
       },
       "note": "",
-      "status": "placed",
+      "status": "cancelled",
       "paymentMethod": "pay-at-counter",
       "createdAt": "2026-12-14T09:48:16.575Z",
-      "updatedAt": "2026-12-14T09:48:16.575Z"
+      "updatedAt": "2026-12-16T07:59:11.324Z"
     },
     {
       "id": "ord_pnbowylh8aly",
@@ -2862,10 +2985,10 @@
         "phone": ""
       },
       "note": "",
-      "status": "placed",
+      "status": "cancelled",
       "paymentMethod": "pay-at-counter",
       "createdAt": "2026-12-14T09:46:15.094Z",
-      "updatedAt": "2026-12-14T09:46:15.094Z"
+      "updatedAt": "2026-12-16T07:59:12.524Z"
     },
     {
       "id": "ord_otbye89g799x",
@@ -2903,10 +3026,10 @@
         "phone": ""
       },
       "note": "",
-      "status": "placed",
+      "status": "served",
       "paymentMethod": "pay-at-counter",
       "createdAt": "2026-12-14T09:45:26.709Z",
-      "updatedAt": "2026-12-14T09:45:26.709Z"
+      "updatedAt": "2026-12-16T08:08:42.180Z"
     },
     {
       "id": "ord_9usovkm00yoj",

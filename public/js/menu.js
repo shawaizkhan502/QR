@@ -17,10 +17,13 @@
   let modalKind = 'item'; // 'item' | 'deal'
   let modalState = { sizeId: null, mods: {}, qty: 1, note: '' };
   let lastOrderId = null;
+  let placing = false;
+  let socketConnected = false;
+  const LAST_ORDER_KEY = `qr_last_order_${slug}_${tableCode}`;
   const socket = (window.io ? io() : null);
 
   async function api(url, opts={}) {
-    const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+    const res = await fetch(url, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
     const data = await res.json().catch(()=> ({}));
     if (!res.ok) throw new Error(data.error || 'Request failed');
     return data;
@@ -74,7 +77,7 @@
     $('#dealsSection').style.display = deals.length ? 'block' : 'none';
     $('#dealsGrid').innerHTML = deals.map(d => `
       <article class="deal-card deal-card-clickable" data-open-deal-card="${esc(d.id)}" tabindex="0" role="button" aria-label="View details for ${esc(d.name)}">
-        <img src="${esc(d.image || '/assets/images/menu/brownie.jpg')}" alt="${esc(d.name)}" loading="lazy" onerror="this.style.display='none'">
+        <img src="${esc(d.image || '/assets/placeholder.svg')}" alt="${esc(d.name)}" loading="lazy" onerror="if(this.src.indexOf('placeholder')<0)this.src='/assets/placeholder.svg'">
         <div class="deal-body">
           <div class="badge">${esc(d.type === 'combo' ? 'Combo' : 'Deal')}</div>
           <h3 style="margin-top:8px">${esc(d.name)}</h3>
@@ -112,7 +115,7 @@
     $('#menuGrid').innerHTML = items.map(it => `
       <article class="item-card item-card-clickable" data-open-card="${esc(it.id)}" tabindex="0" role="button" aria-label="View details for ${esc(it.name)}">
         <div class="item-media">
-          <img src="${esc(it.image || '/assets/images/menu/brownie.jpg')}" alt="${esc(it.name)}" loading="lazy" onerror="this.style.background='#efe3d8';this.style.height='170px'">
+          <img src="${esc(it.image || '/assets/placeholder.svg')}" alt="${esc(it.name)}" loading="lazy" onerror="if(this.src.indexOf('placeholder')<0)this.src='/assets/placeholder.svg'">
           ${it.popular ? '<span class="item-badge">Popular</span>' : ''}
         </div>
         <div class="item-body">
@@ -146,9 +149,9 @@
     $('#modalHelp').textContent = 'Select size/portion and add-ons where available, then add to cart.';
     $('#noteLabel').textContent = 'Item note (optional)';
     $('#modalNote').placeholder = 'e.g. no mayo, extra crispy';
-    $('#modalImg').src = item.image || '/assets/images/menu/brownie.jpg';
+    $('#modalImg').src = item.image || '/assets/placeholder.svg';
     $('#modalImg').alt = item.name;
-    $('#modalImg').onerror = function(){ this.style.background='#efe3d8'; this.style.objectFit='contain'; };
+    $('#modalImg').onerror = function(){ if (this.src.indexOf('placeholder') < 0) this.src = '/assets/placeholder.svg'; };
     $('#modalCat').textContent = item.categoryName || 'Menu';
     $('#modalName').textContent = item.name;
     $('#modalDesc').textContent = item.description || 'Choose your preferred size and options, then add it to your order.';
@@ -170,9 +173,9 @@
     $('#modalHelp').textContent = 'Review what is included, add a note if needed, then add it to your cart.';
     $('#noteLabel').textContent = 'Deal note (optional)';
     $('#modalNote').placeholder = 'e.g. no ice, extra dip, swap drink';
-    $('#modalImg').src = deal.image || '/assets/images/menu/brownie.jpg';
+    $('#modalImg').src = deal.image || '/assets/placeholder.svg';
     $('#modalImg').alt = deal.name;
-    $('#modalImg').onerror = function(){ this.style.background='#efe3d8'; this.style.objectFit='contain'; };
+    $('#modalImg').onerror = function(){ if (this.src.indexOf('placeholder') < 0) this.src = '/assets/placeholder.svg'; };
     $('#modalCat').textContent = deal.type === 'combo' ? 'Combo' : 'Deal';
     $('#modalName').textContent = deal.name;
     $('#modalDesc').textContent = deal.description || 'A special combo available at your table.';
@@ -400,14 +403,33 @@
   }
   function pulseCartBar(){ const bar = document.getElementById('mobileCartBar'); if(!bar) return; bar.style.transform='scale(1.02)'; setTimeout(()=>bar.style.transform='',150); }
 
+  function clientOrderId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    return 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2);
+  }
+
+  function rememberOrder(order) {
+    lastOrderId = order.id;
+    try {
+      localStorage.setItem(LAST_ORDER_KEY, JSON.stringify({
+        id: order.id, shortCode: order.shortCode, tableLabel: order.tableLabel,
+        status: order.status, createdAt: order.createdAt
+      }));
+    } catch {}
+    if (socket && socket.connected) socket.emit('join:order', { orderId: order.id });
+  }
+
   async function placeOrder() {
+    if (placing) return;
     if (!cart.length) { alert('Your cart is empty. Add items first.'); return; }
     const btn = $('#placeOrderBtn');
+    placing = true;
     btn.disabled = true; btn.textContent = 'Placing order...';
     try {
       const payload = {
         tableCode: table.code,
         tableId: table.id,
+        clientOrderId: clientOrderId(),
         customerName: $('#custName').value.trim(),
         customerPhone: $('#custPhone').value.trim(),
         note: $('#orderNote').value.trim(),
@@ -417,13 +439,14 @@
         }))
       };
       const order = await api(`/api/restaurants/${encodeURIComponent(slug)}/orders`, { method:'POST', body: JSON.stringify(payload) });
-      lastOrderId = order.id;
+      rememberOrder(order);
       cart = []; saveCart(); renderCart();
       closeCartPanel();
       showSuccess(order);
     } catch (e) {
       alert(e.message || 'Could not place order. Please try again.');
     } finally {
+      placing = false;
       btn.disabled = false; btn.textContent = 'Place order';
     }
   }
@@ -442,27 +465,69 @@
     else $('#successHint').textContent = 'Please pay at counter. Keep this screen open to see status updates.';
   }
 
+  function setConnectionStatus(text) {
+    const el = $('#statusConn');
+    if (el) el.textContent = text;
+  }
+
   function showSuccess(order) {
-    $('#successOrderId').textContent = '#' + (order.shortCode || order.id.slice(-6).toUpperCase());
-    $('#successTable').textContent = `${order.tableLabel} • ${restaurant.name}`;
+    $('#successOrderId').textContent = '#' + (order.shortCode || String(order.id || '').slice(-6).toUpperCase());
+    $('#successTable').textContent = `${order.tableLabel || table.label} • ${restaurant.name}`;
     renderStatusTrack(order.status || 'placed');
-    const msg = encodeURIComponent(`Hi ${restaurant.name}, I placed order #${order.shortCode || ''} for ${order.tableLabel}.`);
+    const msg = encodeURIComponent(`Hi ${restaurant.name}, I placed order #${order.shortCode || ''} for ${order.tableLabel || table.label}.`);
     const wa = (restaurant.whatsapp || '').replace(/\D/g,'');
     $('#whatsappLink').href = wa ? `https://wa.me/${wa}?text=${msg}` : '#';
     $('#whatsappLink').style.display = wa ? 'inline-flex' : 'none';
+    setConnectionStatus(socket && socket.connected ? 'Live status updates: connected' : 'Live status updates: offline - retrying');
     $('#successModal').classList.add('open');
     syncBodyScroll();
   }
 
-  function closeSuccess(){ $('#successModal').classList.remove('open'); syncBodyScroll(); }
+  function closeSuccess(){
+    $('#successModal').classList.remove('open');
+    syncBodyScroll();
+    try { localStorage.removeItem(LAST_ORDER_KEY); } catch {}
+    lastOrderId = null;
+  }
 
-  async function refreshStatus() {
-    if (!lastOrderId) return;
+  function loadLastOrder() {
     try {
-      const orders = await api(`/api/restaurants/${encodeURIComponent(slug)}/orders`);
-      const o = orders.find(x=>x.id===lastOrderId);
-      if (o) renderStatusTrack(o.status);
+      const saved = JSON.parse(localStorage.getItem(LAST_ORDER_KEY) || 'null');
+      if (saved && saved.id) { lastOrderId = saved.id; return saved; }
     } catch {}
+    return null;
+  }
+
+  function applyStatus(status) {
+    renderStatusTrack(status);
+    try {
+      const saved = JSON.parse(localStorage.getItem(LAST_ORDER_KEY) || 'null');
+      if (saved && saved.id === lastOrderId) { saved.status = status; localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(saved)); }
+    } catch {}
+  }
+
+  async function refreshStatus(force = false) {
+    if (!lastOrderId) return;
+    if (!force && socket && socketConnected) return;
+    try {
+      const s = await api(`/api/restaurants/${encodeURIComponent(slug)}/orders/${encodeURIComponent(lastOrderId)}/status`);
+      applyStatus(s.status);
+      setConnectionStatus('Status updated just now.');
+    } catch {
+      setConnectionStatus('Status unavailable right now. Tap Retry status.');
+    }
+  }
+
+
+  function trapFocus(e) {
+    if (e.key !== 'Tab') return;
+    const modal = document.querySelector('.modal.open');
+    if (!modal) return;
+    const focusable = Array.from(modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
   function bind() {
@@ -520,8 +585,10 @@
     const backdrop = document.getElementById('cartBackdrop'); if (backdrop) backdrop.addEventListener('click', closeCartPanel);
     window.addEventListener('resize', ()=>{ if (!isMobileCartMode()) closeCartPanel(); });
     $('#newOrderBtn').addEventListener('click', closeSuccess);
+    const retryBtn = document.getElementById('retryStatusBtn');
+    if (retryBtn) retryBtn.addEventListener('click', () => refreshStatus(true));
     $('#successModal').addEventListener('click', (e)=>{ if(e.target.id==='successModal') closeSuccess(); });
-    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeModal(); closeSuccess(); closeCartPanel(); } });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeModal(); closeSuccess(); closeCartPanel(); } trapFocus(e); });
   }
 
   function cacheKey(){ return `qr_menu_cache_${slug}_${tableCode}`; }
@@ -542,34 +609,59 @@
     renderMenu();
   }
 
+  async function refetchTable() {
+    const d = await api(`/api/restaurants/${encodeURIComponent(slug)}/table/${encodeURIComponent(tableCode)}`);
+    saveCache(d);
+    renderFromData(d);
+    renderCart();
+  }
+
+  function wireSocket() {
+    if (!socket) { setConnectionStatus('Live status unavailable.'); return; }
+    socket.on('connect', async () => {
+      socketConnected = true;
+      socket.emit('join:menu', { slug });
+      if (lastOrderId) socket.emit('join:order', { orderId: lastOrderId });
+      setConnectionStatus('Live status updates: connected');
+      try { await refetchTable(); if (restaurant) setNotice('', false); } catch {}
+      await refreshStatus(true);
+    });
+    socket.on('disconnect', () => {
+      socketConnected = false;
+      setConnectionStatus('Live status updates: offline - retrying');
+      if (restaurant) setNotice('Connection lost. Trying to reconnect...', true);
+    });
+    socket.on('menu:updated', async () => {
+      try { await refetchTable(); } catch {}
+    });
+    socket.on('order:status', (s) => {
+      if (!s || !lastOrderId || s.id !== lastOrderId) return;
+      applyStatus(s.status);
+      setConnectionStatus('Status updated just now.');
+    });
+    window.addEventListener('offline', () => {
+      setConnectionStatus('You are offline. Status will retry when connected.');
+      if (restaurant) setNotice('You are offline. Showing saved menu; orders can be retried when connected.', true);
+    });
+    window.addEventListener('online', async () => {
+      try { await refetchTable(); } catch {}
+      await refreshStatus(true);
+      if (restaurant) setNotice('', false);
+    });
+  }
+
   async function init() {
     loadCart();
     bind();
     renderCart();
+    const savedOrder = loadLastOrder();
     const cached = loadCache();
     if (cached && cached.restaurant && cached.table) {
       try { renderFromData(cached); } catch {}
     }
 
     try {
-      const data = await api(`/api/restaurants/${encodeURIComponent(slug)}/table/${encodeURIComponent(tableCode)}`);
-      saveCache(data);
-      renderFromData(data);
-      renderCart();
-      if (socket) {
-        socket.emit('join:restaurant', { slug });
-        socket.on('menu:updated', async () => {
-          try {
-            const d = await api(`/api/restaurants/${encodeURIComponent(slug)}/table/${encodeURIComponent(tableCode)}`);
-            saveCache(d);
-            renderFromData(d);
-            renderCart();
-          } catch {}
-        });
-        socket.on('order:updated', (o)=>{ if (lastOrderId && o.id === lastOrderId) renderStatusTrack(o.status); });
-        socket.on('order:new', (o)=>{ if (lastOrderId && o.id === lastOrderId) renderStatusTrack(o.status); });
-      }
-      setInterval(refreshStatus, 8000);
+      await refetchTable();
     } catch (e) {
       console.error(e);
       if (!restaurant) {
@@ -580,7 +672,16 @@
         setNotice('Showing saved menu. Live updates may be unavailable right now.', true);
       }
     }
+    wireSocket();
+    if (socket && socket.connected) {
+      socketConnected = true;
+      socket.emit('join:menu', { slug });
+      if (lastOrderId) socket.emit('join:order', { orderId: lastOrderId });
+      setConnectionStatus('Live status updates: connected');
+    }
+    if (savedOrder && localStorage.getItem(LAST_ORDER_KEY)) showSuccess(savedOrder);
+    await refreshStatus(true);
+    setInterval(refreshStatus, 15000);
   }
-
   init();
 })();
